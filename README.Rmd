@@ -1,0 +1,91 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit README.Rmd. -->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# mypkg
+
+By Daniel Montoya Valencia - MATH 421 R Package Project
+
+`mypkg` summarizes vehicle fuel economy by vehicle group. It includes one
+function, `mpg_summary()`, and one dataset, `fuel_economy`.
+The function uses base R, including `if` statements, data-frame subsetting,
+and `for` loops, so no extra packages are needed to use it.
+
+## Installation
+
+Run these commands in the RStudio Console:
+
+```r
+install.packages("pak")
+pak::pak("dmontoyavalencia/mypkg")
+```
+
+## Example
+
+```{r example}
+library(mypkg)
+mpg_summary(fuel_economy)
+```
+
+Each output row is a vehicle group. `n_configurations` counts the selected
+configurations. The next three columns report mean city, highway, and combined
+MPG. `mean_highway_city_gap` is the mean of highway MPG minus city MPG for each
+configuration. The function returns full precision; round only for display.
+
+Use data-frame subsetting to summarize one manufacturer:
+
+```{r subset}
+toyota <- fuel_economy[fuel_economy$make == "Toyota", ]
+mpg_summary(toyota)
+```
+
+## Input checks and missing values
+
+The input must be a nonempty data frame with `vehicle_group`, `city_mpg`,
+`highway_mpg`, and `combined_mpg`. Group labels must be character or factors
+without missing or blank labels. MPG columns must be numeric, with positive
+finite values or `NA`. Invalid inputs produce a clear error.
+
+Missing MPG is omitted separately for each mean. The highway-city gap uses
+only rows with both values available. An entirely missing mean is `NA`.
+Counts include all rows, including rows with missing MPG.
+
+## Dataset and source
+
+`fuel_economy` has 12,381 vehicle configurations and 16 columns, covering
+model years 2015-2025. It is the same prepared CSV used in my car fuel
+economy dashboard, downloaded on November 18, 2026.
+
+Source: [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml),
+from the US EPA and Department of Energy.
+The [prepared CSV](https://raw.githubusercontent.com/dmontoyavalencia/math421assigments/main/dashboard_q10/fuel_economy.csv)
+retains single-fuel gasoline and diesel configurations, including non-plug-in
+hybrids. Electric, plug-in, flexible-fuel, and dual-fuel configurations are
+excluded. Each configuration receives equal weight. These are not
+sales-weighted results and do not establish causation.
+
+## Help
+
+```r
+?mpg_summary
+?fuel_economy
+```
+
+## Development
+
+Open `mypkg.Rproj`, then run:
+
+```r
+devtools::document()
+devtools::build_readme()
+devtools::check()
+```
+
+The package code is licensed under MIT. The dataset is derived from the
+US government source credited above.

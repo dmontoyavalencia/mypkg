@@ -1,0 +1,12 @@
+Repository link:
+https://github.com/dmontoyavalencia/mypkg
+
+Installation and example code (run in a fresh R session):
+install.packages("pak")
+pak::pak("dmontoyavalencia/mypkg")
+library(mypkg)
+mpg_summary(fuel_economy)
+
+Help pages:
+?mpg_summary
+?fuel_economy

@@ -1,0 +1,21 @@
+Package: mypkg
+Title: Summarize Vehicle Fuel Economy by Group
+Version: 0.1.0
+Authors@R:
+    person("Daniel", "Montoya Valencia", email = "dmontoyavalencia@bryant.edu",
+           role = c("aut", "cre"))
+Description: Provides a prepared vehicle fuel economy dataset and a function
+    that summarizes city, highway, and combined miles per gallon by vehicle
+    group. Includes checks for invalid inputs and supports missing MPG values.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+LazyData: true
+LazyDataCompression: xz
+Suggests:
+    knitr,
+    rmarkdown
+URL: https://github.com/dmontoyavalencia/mypkg
+BugReports: https://github.com/dmontoyavalencia/mypkg/issues
+Config/roxygen2/version: 8.1.1
